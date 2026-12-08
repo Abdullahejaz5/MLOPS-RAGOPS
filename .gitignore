@@ -1,1 +1,13 @@
-.venv/ 
+# Environment variables
+.env
+.env.*
+
+# Allow example environment file
+!.env.example
+
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
