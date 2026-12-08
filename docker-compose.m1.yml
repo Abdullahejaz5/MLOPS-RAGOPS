@@ -1,0 +1,42 @@
+services:
+  qdrant-node-1:
+    image: qdrant/qdrant:v1.12.5
+    container_name: qdrant-node-1
+    command: ./qdrant --uri http://qdrant-node-1:6335
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    environment:
+      - QDRANT__CLUSTER__ENABLED=true
+      - QDRANT__CLUSTER__P2P__PORT=6335
+    volumes:
+      - qdrant_data_1:/qdrant/storage
+    networks:
+      - ragops-net
+    restart: unless-stopped
+
+  qdrant-node-2:
+    image: qdrant/qdrant:v1.12.5
+    container_name: qdrant-node-2
+    command: ./qdrant --bootstrap http://qdrant-node-1:6335 --uri http://qdrant-node-2:6335
+    ports:
+      - "6343:6333"
+      - "6344:6334"
+    environment:
+      - QDRANT__CLUSTER__ENABLED=true
+      - QDRANT__CLUSTER__P2P__PORT=6335
+    volumes:
+      - qdrant_data_2:/qdrant/storage
+    depends_on:
+      - qdrant-node-1
+    networks:
+      - ragops-net
+    restart: unless-stopped
+
+volumes:
+  qdrant_data_1:
+  qdrant_data_2:
+
+networks:
+  ragops-net:
+    driver: bridge
