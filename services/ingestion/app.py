@@ -26,7 +26,7 @@ QDRANT_URLS = [u.strip() for u in os.getenv("QDRANT_URLS", "http://qdrant-node-1
 COLLECTION_NAME = os.getenv("COLLECTION_NAME", "insurance_policies")
 DEFAULT_CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "512"))
 DEFAULT_CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "51"))
-BATCH_SIZE = 32
+BATCH_SIZE = 8
 
 logger = get_logger("ingestion")
 app = FastAPI(title="Ingestion Service")
@@ -46,7 +46,7 @@ def get_qdrant_client() -> QdrantClient:
 
 async def embed_with_retries(texts: List[str], request_id: str) -> List[List[float]]:
     last_err = None
-    async with httpx.AsyncClient(timeout=30.0) as http:
+    async with httpx.AsyncClient(timeout=60.0) as http:
         for attempt in range(3):
             try:
                 resp = await http.post(
