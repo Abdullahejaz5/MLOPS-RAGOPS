@@ -1,0 +1,21 @@
+
+============================================================
+FAULT TEST #4: Invalid Document Uploaded
+============================================================
+POST /ingest HTTP 400: {'document_id': 'invalid_test.pdf', 'chunks_indexed': 0, 'skipped_duplicates': 0, 'status': 'failed', 'latency_ms': 11.47, 'error': 'Invalid or corrupted PDF: Failed to open stream'}
+GET /health after failure HTTP 200: {'status': 'ok', 'service': 'ingestion'}
+
+
+============================================================
+FAULT TEST #5: Duplicate Document Uploaded
+============================================================
+Re-uploaded: Domestic-Air-Travel-Policy.pdf
+Response HTTP 200: {'document_id': 'Domestic-Air-Travel-Policy.pdf', 'chunks_indexed': 0, 'skipped_duplicates': 25, 'status': 'indexed', 'latency_ms': 445.95, 'error': None}
+Qdrant points before: 62 -> after: 62
+
+
+============================================================
+FAULT TEST #2: Qdrant Node 2 Stopped (Failover Check)
+============================================================
+qdrant-node-2 stopped. Querying qdrant-node-1 HTTP 200
+Returned 3 hits: [('Policy-Wording-ScheduleEx..pdf', 12, 0.6746), ('Policy-Wording-ScheduleEx..pdf', 12, 0.674), ('Domestic-Air-Travel-Policy.pdf', 10, 0.673)]

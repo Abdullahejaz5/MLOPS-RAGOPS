@@ -1,0 +1,20 @@
+﻿ingestion-1  | INFO:     Started server process [1]
+ingestion-1  | INFO:     Waiting for application startup.
+ingestion-1  | INFO:     Application startup complete.
+ingestion-1  | INFO:     Uvicorn running on http://0.0.0.0:8004 (Press CTRL+C to quit)
+ingestion-1  | INFO:     127.0.0.1:59658 - "GET /health HTTP/1.1" 200 OK
+ingestion-1  | {"timestamp": "2026-12-10T10:56:55.392584+00:00", "level": "ERROR", "service": "ingestion", "request_id": "none", "message": "Invalid PDF 'invalid_test.pdf'", "latency_ms": 11.47, "retrieved_doc_ids": null, "error": "Invalid or corrupted PDF: Failed to open stream"}
+ingestion-1  | INFO:     172.22.0.1:44282 - "POST /ingest HTTP/1.1" 400 Bad Request
+ingestion-1  | INFO:     172.22.0.1:44296 - "GET /health HTTP/1.1" 200 OK
+ingestion-1  | /usr/local/lib/python3.11/site-packages/qdrant_client/qdrant_remote.py:287: UserWarning: Qdrant client version 1.20.0 is incompatible with server version 1.12.5. Major versions should match and minor version difference must not exceed 1. Set check_compatibility=False to skip version check.
+ingestion-1  |   show_warning(
+ingestion-1  | {"timestamp": "2026-12-10T10:56:56.731209+00:00", "level": "INFO", "service": "ingestion", "request_id": "none", "message": "Ingested 'Domestic-Air-Travel-Policy.pdf': indexed=0, skipped=25", "latency_ms": 445.95, "retrieved_doc_ids": null, "error": null}
+ingestion-1  | INFO:     172.22.0.1:44298 - "POST /ingest HTTP/1.1" 200 OK
+ingestion-1  | INFO:     127.0.0.1:55178 - "GET /health HTTP/1.1" 200 OK
+ingestion-1  | INFO:     127.0.0.1:60516 - "GET /health HTTP/1.1" 200 OK
+ingestion-1  | INFO:     127.0.0.1:59424 - "GET /health HTTP/1.1" 200 OK
+ingestion-1  | INFO:     127.0.0.1:36364 - "GET /health HTTP/1.1" 200 OK
+ingestion-1  | INFO:     127.0.0.1:48152 - "GET /health HTTP/1.1" 200 OK
+ingestion-1  | INFO:     127.0.0.1:35462 - "GET /health HTTP/1.1" 200 OK
+ingestion-1  | INFO:     127.0.0.1:40852 - "GET /health HTTP/1.1" 200 OK
+ingestion-1  | INFO:     127.0.0.1:46228 - "GET /health HTTP/1.1" 200 OK
