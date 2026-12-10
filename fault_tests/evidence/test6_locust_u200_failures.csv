@@ -1,3 +1,4 @@
 Method,Name,Error,Occurrences,First Seen,Last Seen
-POST,/query [policy],CatchResponseError('HTTP 503'),4783,2026-12-10T15:38:36Z,2026-12-10T15:41:30Z
-POST,/query [out-of-scope],CatchResponseError('HTTP 503'),518,2026-12-10T15:38:36Z,2026-12-10T15:41:29Z
+POST,/query [policy],CatchResponseError('HTTP 504'),15,2026-12-10T16:15:55Z,2026-12-10T16:16:30Z
+POST,/query [policy],CatchResponseError('HTTP 503'),5125,2026-12-10T16:13:35Z,2026-12-10T16:16:30Z
+POST,/query [out-of-scope],CatchResponseError('HTTP 503'),548,2026-12-10T16:13:36Z,2026-12-10T16:16:30Z

@@ -133,3 +133,40 @@ Loki logs:
   {"timestamp":"2026-12-10T15:42:01+00:00","level":"INFO","service":"nginx","request_id":"m2-fault-9b2eaf63-625b-41b4-b8ce-cd7e247d429e","message":"POST /generate 200","status":200,"upstream":"172.18.0.4:8003","upstream_status":"200","request_time_s":0.674,"upstream_time_s":"0.674"}
   {"timestamp":"2026-12-10T15:42:01+00:00","level":"INFO","service":"nginx","request_id":"m2-fault-9b2eaf63-625b-41b4-b8ce-cd7e247d429e","message":"POST /query 200","status":200,"upstream":"172.18.0.2:8000","upstream_status":"200","request_time_s":0.726,"upstream_time_s":"0.726"}
   {"timestamp":"2026-12-10T15:42:01+00:00","level":"INFO","service":"nginx","request_id":"m2-fault-9b2eaf63-625b-41b4-b8ce-cd7e247d429e","message":"POST /retrieve 200","status":200,"upstream":"172.18.0.14:8002","upstream_status":"200","request_time_s":0.038,"upstream_time_s":"0.038"}
+Member 2 fault-tolerance tests - run at 2026-12-10 21:16:49
+
+======================================================================
+FAULT TEST #6: High concurrent load (backpressure, load balancing, alerts)
+======================================================================
+200 users for 180s against 2 replicas of gateway/retrieval/generation/embedding (MOCK_LLM=true, MAX_CONCURRENT_REQUESTS per gateway replica from .env/default 32)
+Locust aggregated: requests=7355, failures=5688, median=2100ms, avg=3641ms, p95=9700ms, p99=14000ms, rps=41.0
+Locust failures by type:
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/query [policy],CatchResponseError('HTTP 504'),15,2026-12-10T16:15:55Z,2026-12-10T16:16:30Z
+POST,/query [policy],CatchResponseError('HTTP 503'),5125,2026-12-10T16:13:35Z,2026-12-10T16:16:30Z
+POST,/query [out-of-scope],CatchResponseError('HTTP 503'),548,2026-12-10T16:13:36Z,2026-12-10T16:16:30Z
+
+Nginx /query status codes: {200: 1670, 503: 5676, 504: 16, 499: 122}
+Nginx upstream distribution across gateway replicas: {'172.18.0.17:8000': 3712, '172.18.0.2:8000': 3770, '172.18.0.2:8000, 172.18.0.17:8000': 1, '172.18.0.17:8000, 172.18.0.2:8000': 1}
+Prometheus alert timeline (10s polls):
+  t+   0s firing=[] pending=['ServiceAbsent', 'ServiceUnavailable']
+  t+  11s firing=[] pending=['HighErrorRate']
+  t+  21s firing=[] pending=['HighErrorRate', 'HighQueryLatency', 'ServiceUnavailable']
+  t+  32s firing=[] pending=['HighErrorRate', 'HighQueryLatency']
+  t+  42s firing=['HighErrorRate'] pending=['HighQueryLatency']
+  t+  53s firing=['HighErrorRate'] pending=['HighQueryLatency']
+  t+  64s firing=['HighErrorRate'] pending=['HighQueryLatency']
+  t+  74s firing=['HighErrorRate'] pending=['HighQueryLatency']
+  t+  85s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+  96s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+ 107s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+ 118s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+ 132s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+ 143s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+ 156s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+ 166s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+ 177s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+ 188s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+Alerts that fired: ['HighErrorRate', 'HighQueryLatency']
+Alertmanager alerts: [('HighErrorRate', 'active'), ('HighQueryLatency', 'active')]
+Containers crashed/restarted/OOM during test: NONE

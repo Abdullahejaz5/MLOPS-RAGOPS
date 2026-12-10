@@ -1,24 +1,24 @@
 [
   {
     "annotations": {
-      "description": "68.42% of /query requests failed with 5xx over the last 2 minutes.",
+      "description": "78.19% of /query requests failed with 5xx over the last 2 minutes.",
       "summary": "Gateway 5xx error rate above 5%"
     },
-    "endsAt": "2026-12-10T15:45:21.860Z",
+    "endsAt": "2026-12-10T16:20:11.860Z",
     "fingerprint": "4199f859f1e885bb",
     "receivers": [
       {
         "name": "ragops-default"
       }
     ],
-    "startsAt": "2026-12-10T15:33:46.860Z",
+    "startsAt": "2026-12-10T16:14:01.860Z",
     "status": {
       "inhibitedBy": [],
       "mutedBy": [],
       "silencedBy": [],
       "state": "active"
     },
-    "updatedAt": "2026-12-10T15:41:26.608Z",
+    "updatedAt": "2026-12-10T16:16:16.310Z",
     "generatorURL": "http://bca96c843f3e:9090/graph?g0.expr=%28sum%28rate%28rag_requests_total%7Bendpoint%3D%22%2Fquery%22%2Cservice%3D%22gateway%22%2Cstatus%3D~%225..%22%7D%5B2m%5D%29%29+%2F+clamp_min%28sum%28rate%28rag_requests_total%7Bendpoint%3D%22%2Fquery%22%2Cservice%3D%22gateway%22%7D%5B2m%5D%29%29%2C+1e-09%29%29+%3E+0.05&g0.tab=1",
     "labels": {
       "alertname": "HighErrorRate",
@@ -28,24 +28,24 @@
   },
   {
     "annotations": {
-      "description": "P95 /query latency is 8.87s (threshold 3s) for more than 1 minute.",
+      "description": "P95 /query latency is 9.858s (threshold 3s) for more than 1 minute.",
       "summary": "P95 end-to-end query latency is above 3s"
     },
-    "endsAt": "2026-12-10T15:45:01.860Z",
+    "endsAt": "2026-12-10T16:19:46.860Z",
     "fingerprint": "a6a26389f238439e",
     "receivers": [
       {
         "name": "ragops-default"
       }
     ],
-    "startsAt": "2026-12-10T15:38:51.860Z",
+    "startsAt": "2026-12-10T16:14:41.860Z",
     "status": {
       "inhibitedBy": [],
       "mutedBy": [],
       "silencedBy": [],
       "state": "active"
     },
-    "updatedAt": "2026-12-10T15:41:06.601Z",
+    "updatedAt": "2026-12-10T16:15:51.322Z",
     "generatorURL": "http://bca96c843f3e:9090/graph?g0.expr=histogram_quantile%280.95%2C+sum+by+%28le%29+%28rate%28stage_latency_seconds_bucket%7Bservice%3D%22gateway%22%7D%5B1m%5D%29%29%29+%3E+3&g0.tab=1",
     "labels": {
       "alertname": "HighQueryLatency",
