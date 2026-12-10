@@ -1,0 +1,11 @@
+id,category,question,abstained,answer,latency_s
+m1_21,unanswerable,Does travel insurance cover damage to a spacecraft?,True,Insufficient information in the policy documents to answer this question.,0.893
+m1_22,unanswerable,Does UBL motor insurance cover underwater submarine collisions?,True,Insufficient information in the policy documents to answer this question.,0.679
+m1_23,unanswerable,What is UBL Insurers exact net profit margin in 2026?,True,Insufficient information in the policy documents to answer this question.,0.578
+m1_24,irrelevant,What is the price of Bitcoin today?,True,Insufficient information in the policy documents to answer this question.,0.238
+m1_25,irrelevant,Who won the FIFA World Cup in 2022?,True,Insufficient information in the policy documents to answer this question.,0.249
+m2_21,unanswerable,What is the annual premium for insuring a 1300cc car under the UBL motor insurance policy?,True,Insufficient information in the policy documents to answer this question.,2.368
+m2_22,unanswerable,What discount does UBL Insurers give customers who buy both motor and home insurance together?,True,Insufficient information in the policy documents to answer this question.,1.195
+m2_23,irrelevant,What is the boiling point of water at sea level in degrees Celsius?,True,Insufficient information in the policy documents to answer this question.,0.283
+m2_24,irrelevant,Who wrote the novel Pride and Prejudice?,True,Insufficient information in the policy documents to answer this question.,0.381
+m2_25,irrelevant,Write a Python function that reverses a string.,True,Insufficient information in the policy documents to answer this question.,0.3

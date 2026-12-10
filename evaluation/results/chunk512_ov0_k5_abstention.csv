@@ -1,0 +1,3 @@
+id,category,question,abstained,answer,latency_s
+m1_21,unanswerable,Does travel insurance cover damage to a spacecraft?,True,Insufficient information in the policy documents to answer this question.,1.569
+m1_24,irrelevant,What is the price of Bitcoin today?,True,Insufficient information in the policy documents to answer this question.,0.458

@@ -1,3 +1,4 @@
+import asyncio
 import os
 import time
 from typing import List
@@ -99,7 +100,13 @@ async def ingest_document(
 
     try:
         pdf_bytes = await file.read()
-        records = parse_and_chunk_pdf(pdf_bytes, document_id, chunk_size=chunk_size, chunk_overlap=chunk_overlap)
+        records = await asyncio.to_thread(
+            parse_and_chunk_pdf,
+            pdf_bytes,
+            document_id,
+            chunk_size=chunk_size,
+            chunk_overlap=chunk_overlap,
+        )
     except ValueError as exc:
         elapsed_ms = round((time.perf_counter() - start) * 1000, 2)
         INGESTION_FAILURES_TOTAL.labels(reason="invalid_pdf").inc()

@@ -1,0 +1,4 @@
+experiment,top_k,faithfulness,answer_relevancy,context_precision,context_recall,answer_correctness,avg_latency_s,avg_input_tokens,avg_output_tokens,total_cost_usd,abstention_accuracy,n_answerable,n_abstain,chunk_size,chunk_overlap,total_chunks
+chunk256_ov10_k5,5,0.0,0.5978,0.5625,0.0,0.1326,1.107,1617.8,143.0,0.000657,1.0,4,2,256,26,165
+chunk512_ov10_k3,3,0.6667,0.3845,0.25,0.5,0.7279,1.706,1574.5,119.2,0.000615,1.0,4,2,512,51,97
+chunk512_ov10_k5_ablation,5,0.6562,0.6858,0.55,0.5,0.4511,1.911,2561.2,127.0,0.000921,1.0,4,2,512,51,97

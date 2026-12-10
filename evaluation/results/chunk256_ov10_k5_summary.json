@@ -1,0 +1,19 @@
+{
+  "experiment": "chunk256_ov10_k5",
+  "top_k": 5,
+  "faithfulness": 0.0,
+  "answer_relevancy": 0.5978,
+  "context_precision": 0.5625,
+  "context_recall": 0.0,
+  "answer_correctness": 0.1326,
+  "avg_latency_s": 1.107,
+  "avg_input_tokens": 1617.8,
+  "avg_output_tokens": 143.0,
+  "total_cost_usd": 0.000657,
+  "abstention_accuracy": 1.0,
+  "n_answerable": 4,
+  "n_abstain": 2,
+  "chunk_size": 256,
+  "chunk_overlap": 26,
+  "total_chunks": 165
+}

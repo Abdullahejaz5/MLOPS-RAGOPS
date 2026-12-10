@@ -19,3 +19,15 @@ FAULT TEST #2: Qdrant Node 2 Stopped (Failover Check)
 ============================================================
 qdrant-node-2 stopped. Querying qdrant-node-1 HTTP 200
 Returned 3 hits: [('Policy-Wording-ScheduleEx..pdf', 12, 0.6746), ('Policy-Wording-ScheduleEx..pdf', 12, 0.674), ('Domestic-Air-Travel-Policy.pdf', 10, 0.673)]
+
+
+============================================================
+FAULT TEST #1: Embedding Replica Fails (Through Nginx LB)
+============================================================
+Scaled embedding to 2 replicas: 4a54bc0082eb..., 1b16a629d8b3...
+Killed replica 4a54bc0082eb... via `docker kill`
+Sent 3 live RAG queries to POST http://localhost:8000/query:
+  Query 1 -> HTTP 200
+  Query 2 -> HTTP 200
+  Query 3 -> HTTP 200
+Nginx passive health checks routed all traffic to surviving replica 1b16a629d8b3... with 0 errors.

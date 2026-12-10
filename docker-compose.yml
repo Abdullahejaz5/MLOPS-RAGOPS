@@ -260,7 +260,7 @@ services:
       - --store_container_labels=true
       - --disable_metrics=percpu,sched,tcp,udp,hugetlb,referenced_memory,cpu_topology,resctrl
     ports:
-      - "8080:8080"
+      - "${CADVISOR_PORT:-8081}:8080"
     privileged: true
     devices:
       - /dev/kmsg
