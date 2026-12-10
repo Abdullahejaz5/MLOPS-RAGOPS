@@ -1,0 +1,11 @@
+$ docker compose up -d --no-deps --scale gateway=1 --scale retrieval=1 --scale generation=1 --scale embedding=1 gateway retrieval generation embedding
+$ docker ps --format {{.Names}} {{.Status}}
+All services healthy at 1 replica(s): {'generation': 1, 'cadvisor': 1, 'retrieval': 1, 'ingestion': 1, 'nginx': 1, 'gateway': 1, 'embedding': 1}
+
+=== mode=real replicas=1 users=1 ===
+{"mode": "real", "replicas": 1, "users": 1, "duration_s": 90, "requests": 6, "failures": 0, "error_rate_pct": 0.0, "throughput_rps": 0.06, "avg_latency_ms": 15342.4, "p50_latency_ms": 17000.0, "p95_latency_ms": 21936.0, "p99_latency_ms": 21936.0, "max_latency_ms": 21936.7}
+
+=== mode=real replicas=1 users=2 ===
+{"mode": "real", "replicas": 1, "users": 2, "duration_s": 90, "requests": 13, "failures": 4, "error_rate_pct": 30.77, "throughput_rps": 0.13, "avg_latency_ms": 14655.4, "p50_latency_ms": 18000.0, "p95_latency_ms": 39000.0, "p99_latency_ms": 39000.0, "max_latency_ms": 39317.2}
+
+Wrote D:\Documents\mlops_ragops\load_tests\results\summary_real.csv

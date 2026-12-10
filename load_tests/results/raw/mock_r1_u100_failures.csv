@@ -1,0 +1,3 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/query [policy],CatchResponseError('HTTP 503'),750,2026-12-10T15:16:55Z,2026-12-10T15:17:52Z
+POST,/query [out-of-scope],CatchResponseError('HTTP 503'),88,2026-12-10T15:16:55Z,2026-12-10T15:17:52Z

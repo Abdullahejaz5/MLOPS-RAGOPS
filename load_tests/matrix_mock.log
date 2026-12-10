@@ -1,0 +1,69 @@
+$ docker compose up -d --no-deps --scale gateway=1 --scale retrieval=1 --scale generation=1 --scale embedding=1 gateway retrieval generation embedding
+$ docker ps --format {{.Names}} {{.Status}}
+All services healthy at 1 replica(s): {'cadvisor': 1, 'retrieval': 1, 'ingestion': 1, 'nginx': 1, 'generation': 1, 'gateway': 1, 'embedding': 1}
+
+=== mode=mock replicas=1 users=1 ===
+{"mode": "mock", "replicas": 1, "users": 1, "duration_s": 60, "requests": 49, "failures": 0, "error_rate_pct": 0.0, "throughput_rps": 0.84, "avg_latency_ms": 214.7, "p50_latency_ms": 220.0, "p95_latency_ms": 260.0, "p99_latency_ms": 270.0, "max_latency_ms": 273.5}
+
+=== mode=mock replicas=1 users=10 ===
+{"mode": "mock", "replicas": 1, "users": 10, "duration_s": 60, "requests": 439, "failures": 0, "error_rate_pct": 0.0, "throughput_rps": 7.38, "avg_latency_ms": 292.4, "p50_latency_ms": 240.0, "p95_latency_ms": 620.0, "p99_latency_ms": 1000.0, "max_latency_ms": 1224.4}
+
+=== mode=mock replicas=1 users=25 ===
+{"mode": "mock", "replicas": 1, "users": 25, "duration_s": 60, "requests": 444, "failures": 0, "error_rate_pct": 0.0, "throughput_rps": 7.32, "avg_latency_ms": 2313.5, "p50_latency_ms": 2400.0, "p95_latency_ms": 3000.0, "p99_latency_ms": 3500.0, "max_latency_ms": 3579.3}
+
+=== mode=mock replicas=1 users=50 ===
+{"mode": "mock", "replicas": 1, "users": 50, "duration_s": 60, "requests": 497, "failures": 21, "error_rate_pct": 4.23, "throughput_rps": 7.92, "avg_latency_ms": 5015.6, "p50_latency_ms": 5200.0, "p95_latency_ms": 6700.0, "p99_latency_ms": 7100.0, "max_latency_ms": 7680.0}
+
+=== mode=mock replicas=1 users=100 ===
+{"mode": "mock", "replicas": 1, "users": 100, "duration_s": 60, "requests": 1351, "failures": 838, "error_rate_pct": 62.03, "throughput_rps": 21.15, "avg_latency_ms": 3416.0, "p50_latency_ms": 2000.0, "p95_latency_ms": 6400.0, "p99_latency_ms": 6900.0, "max_latency_ms": 7284.4}
+$ docker compose up -d --no-deps --scale gateway=2 --scale retrieval=2 --scale generation=2 --scale embedding=2 gateway retrieval generation embedding
+$ docker ps --format {{.Names}} {{.Status}}
+$ docker ps --format {{.Names}} {{.Status}}
+$ docker ps --format {{.Names}} {{.Status}}
+$ docker ps --format {{.Names}} {{.Status}}
+$ docker ps --format {{.Names}} {{.Status}}
+$ docker ps --format {{.Names}} {{.Status}}
+$ docker ps --format {{.Names}} {{.Status}}
+$ docker ps --format {{.Names}} {{.Status}}
+All services healthy at 2 replica(s): {'generation': 2, 'retrieval': 2, 'embedding': 2, 'gateway': 2, 'cadvisor': 1, 'ingestion': 1, 'nginx': 1}
+
+=== mode=mock replicas=2 users=1 ===
+{"mode": "mock", "replicas": 2, "users": 1, "duration_s": 60, "requests": 47, "failures": 0, "error_rate_pct": 0.0, "throughput_rps": 0.81, "avg_latency_ms": 208.0, "p50_latency_ms": 220.0, "p95_latency_ms": 270.0, "p99_latency_ms": 280.0, "max_latency_ms": 283.6}
+
+=== mode=mock replicas=2 users=10 ===
+{"mode": "mock", "replicas": 2, "users": 10, "duration_s": 60, "requests": 463, "failures": 0, "error_rate_pct": 0.0, "throughput_rps": 7.79, "avg_latency_ms": 260.8, "p50_latency_ms": 240.0, "p95_latency_ms": 420.0, "p99_latency_ms": 560.0, "max_latency_ms": 591.3}
+
+=== mode=mock replicas=2 users=25 ===
+{"mode": "mock", "replicas": 2, "users": 25, "duration_s": 60, "requests": 916, "failures": 0, "error_rate_pct": 0.0, "throughput_rps": 15.63, "avg_latency_ms": 565.1, "p50_latency_ms": 460.0, "p95_latency_ms": 1200.0, "p99_latency_ms": 1600.0, "max_latency_ms": 2007.2}
+
+=== mode=mock replicas=2 users=50 ===
+{"mode": "mock", "replicas": 2, "users": 50, "duration_s": 60, "requests": 970, "failures": 0, "error_rate_pct": 0.0, "throughput_rps": 16.06, "avg_latency_ms": 2006.8, "p50_latency_ms": 2000.0, "p95_latency_ms": 2800.0, "p99_latency_ms": 3400.0, "max_latency_ms": 3893.4}
+
+=== mode=mock replicas=2 users=100 ===
+{"mode": "mock", "replicas": 2, "users": 100, "duration_s": 60, "requests": 1019, "failures": 42, "error_rate_pct": 4.12, "throughput_rps": 16.21, "avg_latency_ms": 4887.0, "p50_latency_ms": 5100.0, "p95_latency_ms": 6300.0, "p99_latency_ms": 6900.0, "max_latency_ms": 7477.7}
+$ docker compose up -d --no-deps --scale gateway=4 --scale retrieval=4 --scale generation=4 --scale embedding=4 gateway retrieval generation embedding
+$ docker ps --format {{.Names}} {{.Status}}
+$ docker ps --format {{.Names}} {{.Status}}
+$ docker ps --format {{.Names}} {{.Status}}
+$ docker ps --format {{.Names}} {{.Status}}
+$ docker ps --format {{.Names}} {{.Status}}
+$ docker ps --format {{.Names}} {{.Status}}
+$ docker ps --format {{.Names}} {{.Status}}
+All services healthy at 4 replica(s): {'generation': 4, 'retrieval': 4, 'gateway': 4, 'embedding': 4, 'cadvisor': 1, 'ingestion': 1, 'nginx': 1}
+
+=== mode=mock replicas=4 users=1 ===
+{"mode": "mock", "replicas": 4, "users": 1, "duration_s": 60, "requests": 47, "failures": 0, "error_rate_pct": 0.0, "throughput_rps": 0.81, "avg_latency_ms": 227.4, "p50_latency_ms": 220.0, "p95_latency_ms": 300.0, "p99_latency_ms": 395.0, "max_latency_ms": 395.5}
+
+=== mode=mock replicas=4 users=10 ===
+{"mode": "mock", "replicas": 4, "users": 10, "duration_s": 60, "requests": 445, "failures": 0, "error_rate_pct": 0.0, "throughput_rps": 7.53, "avg_latency_ms": 269.9, "p50_latency_ms": 240.0, "p95_latency_ms": 450.0, "p99_latency_ms": 580.0, "max_latency_ms": 759.1}
+
+=== mode=mock replicas=4 users=25 ===
+{"mode": "mock", "replicas": 4, "users": 25, "duration_s": 60, "requests": 998, "failures": 0, "error_rate_pct": 0.0, "throughput_rps": 17.18, "avg_latency_ms": 395.9, "p50_latency_ms": 320.0, "p95_latency_ms": 840.0, "p99_latency_ms": 1200.0, "max_latency_ms": 1691.3}
+
+=== mode=mock replicas=4 users=50 ===
+{"mode": "mock", "replicas": 4, "users": 50, "duration_s": 60, "requests": 974, "failures": 0, "error_rate_pct": 0.0, "throughput_rps": 15.98, "avg_latency_ms": 2012.5, "p50_latency_ms": 1400.0, "p95_latency_ms": 5300.0, "p99_latency_ms": 6800.0, "max_latency_ms": 7871.8}
+
+=== mode=mock replicas=4 users=100 ===
+{"mode": "mock", "replicas": 4, "users": 100, "duration_s": 60, "requests": 1433, "failures": 0, "error_rate_pct": 0.0, "throughput_rps": 23.52, "avg_latency_ms": 3093.2, "p50_latency_ms": 3100.0, "p95_latency_ms": 4600.0, "p99_latency_ms": 5300.0, "max_latency_ms": 6160.4}
+
+Wrote D:\Documents\mlops_ragops\load_tests\results\summary_mock.csv
