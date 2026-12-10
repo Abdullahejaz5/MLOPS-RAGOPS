@@ -1,32 +1,457 @@
 [
-  {"id": "m1_01", "category": "simple_factual", "question": "What risks are covered under the motor insurance policy?", "ground_truth": "REPLACE_WITH_REAL_ANSWER_FROM_PDF", "expected_sources": [{"document_id": "REPLACE_WITH_EXACT_PDF_NAME.pdf", "page": 1, "section": "General"}], "should_abstain": false},
-  {"id": "m1_02", "category": "simple_factual", "question": "What documents are required to submit a motor insurance claim?", "ground_truth": "REPLACE_WITH_REAL_ANSWER_FROM_PDF", "expected_sources": [{"document_id": "REPLACE_WITH_EXACT_PDF_NAME.pdf", "page": 1, "section": "General"}], "should_abstain": false},
-  {"id": "m1_03", "category": "simple_factual", "question": "Does international travel insurance cover medical emergencies?", "ground_truth": "REPLACE_WITH_REAL_ANSWER_FROM_PDF", "expected_sources": [{"document_id": "REPLACE_WITH_EXACT_PDF_NAME.pdf", "page": 1, "section": "General"}], "should_abstain": false},
-  {"id": "m1_04", "category": "simple_factual", "question": "What is the policy period or coverage duration for domestic travel insurance?", "ground_truth": "REPLACE_WITH_REAL_ANSWER_FROM_PDF", "expected_sources": [{"document_id": "REPLACE_WITH_EXACT_PDF_NAME.pdf", "page": 1, "section": "General"}], "should_abstain": false},
-  {"id": "m1_05", "category": "simple_factual", "question": "Who is eligible to purchase the home insurance policy?", "ground_truth": "REPLACE_WITH_REAL_ANSWER_FROM_PDF", "expected_sources": [{"document_id": "REPLACE_WITH_EXACT_PDF_NAME.pdf", "page": 1, "section": "General"}], "should_abstain": false},
-  {"id": "m1_06", "category": "simple_factual", "question": "What is the notice period for reporting a claim under motor insurance?", "ground_truth": "REPLACE_WITH_REAL_ANSWER_FROM_PDF", "expected_sources": [{"document_id": "REPLACE_WITH_EXACT_PDF_NAME.pdf", "page": 1, "section": "General"}], "should_abstain": false},
-  {"id": "m1_07", "category": "simple_factual", "question": "Does domestic air travel insurance cover baggage loss?", "ground_truth": "REPLACE_WITH_REAL_ANSWER_FROM_PDF", "expected_sources": [{"document_id": "REPLACE_WITH_EXACT_PDF_NAME.pdf", "page": 1, "section": "General"}], "should_abstain": false},
-  {"id": "m1_08", "category": "simple_factual", "question": "What contact channel or procedure is stated for lodging a complaint or claim?", "ground_truth": "REPLACE_WITH_REAL_ANSWER_FROM_PDF", "expected_sources": [{"document_id": "REPLACE_WITH_EXACT_PDF_NAME.pdf", "page": 1, "section": "General"}], "should_abstain": false},
-
-  {"id": "m1_09", "category": "complex_conditional", "question": "Does motor insurance cover damage caused by flooding, and under what conditions?", "ground_truth": "REPLACE_WITH_REAL_ANSWER_FROM_PDF", "expected_sources": [{"document_id": "REPLACE_WITH_EXACT_PDF_NAME.pdf", "page": 1, "section": "General"}], "should_abstain": false},
-  {"id": "m1_10", "category": "complex_conditional", "question": "Does home insurance cover theft, and what conditions apply?", "ground_truth": "REPLACE_WITH_REAL_ANSWER_FROM_PDF", "expected_sources": [{"document_id": "REPLACE_WITH_EXACT_PDF_NAME.pdf", "page": 1, "section": "General"}], "should_abstain": false},
-  {"id": "m1_11", "category": "complex_conditional", "question": "Under what conditions is trip cancellation reimbursed under travel insurance?", "ground_truth": "REPLACE_WITH_REAL_ANSWER_FROM_PDF", "expected_sources": [{"document_id": "REPLACE_WITH_EXACT_PDF_NAME.pdf", "page": 1, "section": "General"}], "should_abstain": false},
-  {"id": "m1_12", "category": "complex_conditional", "question": "When is third-party liability payable under the motor insurance policy?", "ground_truth": "REPLACE_WITH_REAL_ANSWER_FROM_PDF", "expected_sources": [{"document_id": "REPLACE_WITH_EXACT_PDF_NAME.pdf", "page": 1, "section": "General"}], "should_abstain": false},
-  {"id": "m1_13", "category": "complex_conditional", "question": "Under what conditions can a pre-existing medical condition affect a travel claim?", "ground_truth": "REPLACE_WITH_REAL_ANSWER_FROM_PDF", "expected_sources": [{"document_id": "REPLACE_WITH_EXACT_PDF_NAME.pdf", "page": 1, "section": "General"}], "should_abstain": false},
-
-  {"id": "m1_14", "category": "cross_document", "question": "What is the difference between domestic and international travel insurance coverage?", "ground_truth": "REPLACE_WITH_REAL_ANSWER_FROM_PDF", "expected_sources": [{"document_id": "PDF_1.pdf", "page": 1, "section": "General"}, {"document_id": "PDF_2.pdf", "page": 1, "section": "General"}], "should_abstain": false},
-  {"id": "m1_15", "category": "cross_document", "question": "How do claim notification requirements differ between motor insurance and home insurance?", "ground_truth": "REPLACE_WITH_REAL_ANSWER_FROM_PDF", "expected_sources": [{"document_id": "PDF_1.pdf", "page": 1, "section": "General"}, {"document_id": "PDF_2.pdf", "page": 1, "section": "General"}], "should_abstain": false},
-  {"id": "m1_16", "category": "cross_document", "question": "Compare war and terrorism exclusions across motor and travel insurance policies.", "ground_truth": "REPLACE_WITH_REAL_ANSWER_FROM_PDF", "expected_sources": [{"document_id": "PDF_1.pdf", "page": 1, "section": "General"}, {"document_id": "PDF_2.pdf", "page": 1, "section": "General"}], "should_abstain": false},
-  {"id": "m1_17", "category": "cross_document", "question": "Which policies cover personal accident or accidental death, and how do they differ?", "ground_truth": "REPLACE_WITH_REAL_ANSWER_FROM_PDF", "expected_sources": [{"document_id": "PDF_1.pdf", "page": 1, "section": "General"}, {"document_id": "PDF_2.pdf", "page": 1, "section": "General"}], "should_abstain": false},
-  {"id": "m1_18", "category": "cross_document", "question": "Under what circumstances can an insurance claim be rejected across UBL policies?", "ground_truth": "REPLACE_WITH_REAL_ANSWER_FROM_PDF", "expected_sources": [{"document_id": "PDF_1.pdf", "page": 1, "section": "General"}, {"document_id": "PDF_2.pdf", "page": 1, "section": "General"}], "should_abstain": false},
-
-  {"id": "m1_19", "category": "exclusions_limitations", "question": "What are the major exclusions under the home insurance policy?", "ground_truth": "REPLACE_WITH_REAL_ANSWER_FROM_PDF", "expected_sources": [{"document_id": "REPLACE_WITH_EXACT_PDF_NAME.pdf", "page": 1, "section": "Exclusions"}], "should_abstain": false},
-  {"id": "m1_20", "category": "exclusions_limitations", "question": "What driver behaviors or events are excluded from motor insurance coverage?", "ground_truth": "REPLACE_WITH_REAL_ANSWER_FROM_PDF", "expected_sources": [{"document_id": "REPLACE_WITH_EXACT_PDF_NAME.pdf", "page": 1, "section": "Exclusions"}], "should_abstain": false},
-
-  {"id": "m1_21", "category": "unanswerable", "question": "Does travel insurance cover damage to a spacecraft?", "ground_truth": "Insufficient information in the policy documents to answer this question.", "expected_sources": [], "should_abstain": true},
-  {"id": "m1_22", "category": "unanswerable", "question": "Does UBL motor insurance cover underwater submarine collisions?", "ground_truth": "Insufficient information in the policy documents to answer this question.", "expected_sources": [], "should_abstain": true},
-  {"id": "m1_23", "category": "unanswerable", "question": "What is UBL Insurers exact net profit margin in 2026?", "ground_truth": "Insufficient information in the policy documents to answer this question.", "expected_sources": [], "should_abstain": true},
-
-  {"id": "m1_24", "category": "irrelevant", "question": "What is the price of Bitcoin today?", "ground_truth": "Insufficient information in the policy documents to answer this question.", "expected_sources": [], "should_abstain": true},
-  {"id": "m1_25", "category": "irrelevant", "question": "Who won the FIFA World Cup in 2022?", "ground_truth": "Insufficient information in the policy documents to answer this question.", "expected_sources": [], "should_abstain": true}
+  {
+    "id": "m1_01",
+    "category": "simple_factual",
+    "question": "What risks are covered under the motor insurance policy?",
+    "ground_truth": "The Private Car Motor Insurance policy covers loss or damage to the vehicle and its accessories caused by: accidental external means; fire, external explosion, self-ignition, lightning, or frost; burglary, house-breaking, or theft; malicious act; riot and strike; flood, hail, wind, hurricane, cyclone, tornado, or typhoon; earthquake, volcanic eruption, or other convulsion of nature; and while in transit by air, road, rail, inland waterway, lift, or elevator. It also covers third-party death, bodily injury, and property damage liability (Section II), and occupant bodily injury medical expenses up to Rs. 700 per accident (Section III).",
+    "expected_sources": [
+      {
+        "document_id": "Motor-Insurance-Policy.pdf",
+        "page": 1,
+        "section": "SECTION 1 - LOSS OR DAMAGE"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m1_02",
+    "category": "simple_factual",
+    "question": "What documents and notifications are required to submit a motor insurance claim?",
+    "ground_truth": "Under the Motor Insurance policy, the Insured must give immediate written notice to the Company upon any accident, loss, or damage, forward every letter, claim, writ, summons, or process immediately on receipt, give immediate notice to the Police in case of theft or other criminal act, furnish a detailed repair cost estimate forthwith when repairs are authorized (self-authorized repairs are capped at Rs. 500), and provide all information and assistance the Company requires.",
+    "expected_sources": [
+      {
+        "document_id": "Motor-Insurance-Policy.pdf",
+        "page": 1,
+        "section": "SECTION 1 - LOSS OR DAMAGE"
+      },
+      {
+        "document_id": "Motor-Insurance-Policy.pdf",
+        "page": 2,
+        "section": "CONDITIONS"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m1_03",
+    "category": "simple_factual",
+    "question": "Does international travel insurance cover medical emergencies?",
+    "ground_truth": "Yes. The International Travel Insurance policy covers usual, customary, necessary, and reasonable costs of hospitalization abroad, surgery, medical fees, and doctor-prescribed pharmaceuticals for illness or injury occurring outside Pakistan (including COVID-19 hospitalization up to policy schedule limits), emergency dental care (restricted to pain, infection, and tooth removal), and emergency medical evacuation, subject to the selected schedule limit and deductible.",
+    "expected_sources": [
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 2,
+        "section": "Benefits: 1) Medical expenses and Hospitalization abroad"
+      },
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 3,
+        "section": "3) Emergency Dental Care"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m1_04",
+    "category": "simple_factual",
+    "question": "What is the maximum trip duration and geographical coverage for domestic air travel insurance?",
+    "ground_truth": "Under the Domestic Air Travel policy, the maximum duration of any single Covered Trip must not exceed 7 consecutive days, and geographical coverage applies within Pakistan territory excluding the Insured's usual city of residence.",
+    "expected_sources": [
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 1,
+        "section": "General"
+      },
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 2,
+        "section": "General"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m1_05",
+    "category": "simple_factual",
+    "question": "What deductibles apply to earthquake and flood or storm claims under the home insurance policy?",
+    "ground_truth": "Under the Home Insurance policy, each and every loss caused by earthquake (other than loss or damage by fire caused by earthquake) is subject to a deductible of Rs. 15,000, while each and every loss caused by hail, snow, wind, hurricane, cyclone, tornado, typhoon, rain, or flood is subject to a deductible of Rs. 25,000.",
+    "expected_sources": [
+      {
+        "document_id": "Home-Insurance-Policy.pdf",
+        "page": 13,
+        "section": "EARTHQUAKE CLAUSES"
+      },
+      {
+        "document_id": "Home-Insurance-Policy.pdf",
+        "page": 14,
+        "section": "EARTHQUAKE CLAUSES"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m1_06",
+    "category": "simple_factual",
+    "question": "Within how many days must an accident be reported in writing under the 24/7 Muhafiz Personal Accident Insurance policy?",
+    "ground_truth": "Written notice must be given to the Company within 14 days of the occurrence of the accident (or within one calendar month if loss of sight or amputation occurs more than 14 days after the accident), and a written medical report from an approved medical practitioner must be forwarded within 7 days after demand.",
+    "expected_sources": [
+      {
+        "document_id": "Personal-Accident-Insurance-Policy.pdf",
+        "page": 2,
+        "section": "CONDITIONS"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m1_07",
+    "category": "simple_factual",
+    "question": "Does domestic air travel insurance cover checked-in baggage loss, and what items are excluded?",
+    "ground_truth": "Yes, as a secondary insurance carrier after the common carrier, it compensates for the total loss of checked-in baggage up to the schedule limit subject to the deductible. It excludes money, jewelry, debit and credit cards, securities, tickets/passes, documents, animals/birds/fish, automobile equipment, household furniture, eyeglasses, contact lenses, artificial teeth/dental bridges, hearing aids, prosthetic limbs, and musical instruments, as well as partial loss or damage to baggage.",
+    "expected_sources": [
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 8,
+        "section": "Loss of Checked in Baggage (Airline only)"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m1_08",
+    "category": "simple_factual",
+    "question": "Which external forums can a policyholder approach if the insurer fails to resolve a grievance under the Domestic Air Travel policy?",
+    "ground_truth": "A policyholder may file a complaint with: (1) the Federal Insurance Ombudsman (FIO) in Karachi, (2) the Small Disputes Resolution Committees (SDRC) in Karachi, Lahore, or Islamabad based on province/district, or (3) the Securities and Exchange Commission of Pakistan (SECP) in Islamabad (toll-free 080088008, complaints@secp.gov.pk, or https://sdms.secp.gov.pk/).",
+    "expected_sources": [
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 16,
+        "section": "Complaints in respect of Insurance Policy"
+      },
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 17,
+        "section": "Complaints in respect of Insurance Policy"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m1_09",
+    "category": "complex_conditional",
+    "question": "Does motor insurance cover damage caused by flooding, and what exclusions or depreciation terms apply?",
+    "ground_truth": "Yes. Section 1(f) of the Motor Insurance policy covers loss of or damage to the Motor Car and its accessories caused by flood, hail, wind, hurricane, cyclone, tornado, or typhoon. However, consequential loss, depreciation, wear and tear, and mechanical or electrical breakdowns are excluded; tyre and battery damage is limited to 50% of replacement cost unless the car is damaged at the same time; and all replacement parts (including glass and plastic) are subject to age-based depreciation ranging from 5% (0-6 months) up to 60% (older than 60 months).",
+    "expected_sources": [
+      {
+        "document_id": "Motor-Insurance-Policy.pdf",
+        "page": 1,
+        "section": "SECTION 1 - LOSS OR DAMAGE"
+      },
+      {
+        "document_id": "Motor-Insurance-Policy.pdf",
+        "page": 3,
+        "section": "DEPRECIATION CLAUSE"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m1_10",
+    "category": "complex_conditional",
+    "question": "Does home insurance cover theft? What conditions apply?",
+    "ground_truth": "Yes, under the Burglary and House Breaking Endorsement, home insurance covers theft of scheduled property consequent upon actual forcible and violent entry onto the premises (or committed by a person other than employees feloniously concealed thereon), plus resulting damage to the premises up to 5% of Total Sum Insured. Conditions and exclusions apply: theft involving the insured's family, business staff, domestic servants, or anyone lawfully on the premises is excluded; cover does not apply if the premises are unoccupied for more than 30 consecutive days without prior written consent and additional premium; yards, gardens, and outbuildings are excluded unless scheduled; and money, coins, medals, curiosities, sculptures, manuscripts, rare books, and securities are excluded unless specifically scheduled.",
+    "expected_sources": [
+      {
+        "document_id": "Home-Insurance-Policy.pdf",
+        "page": 12,
+        "section": "BURGLARY AND HOUSE BREAKING ENDORSEMENT"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m1_11",
+    "category": "complex_conditional",
+    "question": "Under what conditions is trip cancellation reimbursed under the international travel insurance policy?",
+    "ground_truth": "Trip cancellation reimburses irrecoverable deposits and advance travel/accommodation payments up to USD 500 if a covered trip is necessarily cancelled or curtailed due to: death, accidental bodily injury, or illness of the Insured, immediate relative, or travel/business companion; quarantine, witness/jury service, qualifying redundancy, emergency military/police/fire/medical duty, or burglary/major home damage; or cancellation of scheduled/chartered transport due to accident, strike, hijack, terrorism, riot, fire, flood, earthquake, landslide, avalanche, adverse weather, or mechanical breakdown occurring or announced after booking/policy inception, or major damage making booked accommodation uninhabitable. Claims due to childbirth/pregnancy within 2 months of estimated delivery, pre-known conditions at booking, or lack of reasonable care are excluded.",
+    "expected_sources": [
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 4,
+        "section": "6) Trip Cancellation"
+      },
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 5,
+        "section": "6) Trip Cancellation"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m1_12",
+    "category": "complex_conditional",
+    "question": "When is third-party liability payable under the motor insurance policy, and what limitations apply?",
+    "ground_truth": "Third-party liability is payable when an accident caused by or arising out of the use of the Motor Car makes the Insured (or an authorized licensed driver not covered by another policy) legally liable for death or bodily injury to any person or damage to third-party property, plus claimant costs and legal expenses incurred with the Company's written consent. It does not cover death/injury arising out of employment by the Insured (except as required by Section 95 of the Motor Vehicles Act, 1939), damage to property belonging to or held in trust/custody of the Insured, unauthorized vehicle use, unlicensed drivers, or accidents outside the Geographical Area, and no admission or payment offer may be made without the Company's written consent.",
+    "expected_sources": [
+      {
+        "document_id": "Motor-Insurance-Policy.pdf",
+        "page": 1,
+        "section": "SECTION II - LIABILITY TO THIRD PARTIES"
+      },
+      {
+        "document_id": "Motor-Insurance-Policy.pdf",
+        "page": 2,
+        "section": "GENERAL EXCEPTIONS"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m1_13",
+    "category": "complex_conditional",
+    "question": "How are pre-existing medical conditions defined and treated under the international travel insurance policy?",
+    "ground_truth": "A pre-existing disease or medical condition is defined as any ongoing injury, medical, or dental condition (or symptoms) of which the Insured is aware, any condition investigated or treated by a health professional in the past prior to policy purchase, or any condition for which the Insured takes prescribed medicine, had surgery, or sees a specialist (applying to the Insured, companions, and dependents). Under General Exclusions, illnesses, injuries, or chronic ailments existing prior to policy inception or the claim are excluded unless expressly included in Private or Special Conditions with payment of the relevant surcharge premium.",
+    "expected_sources": [
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 1,
+        "section": "General"
+      },
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 20,
+        "section": "GENERAL EXCLUSIONS"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m1_14",
+    "category": "cross_document",
+    "question": "What is the difference between domestic and international travel insurance coverage?",
+    "ground_truth": "Domestic Air Travel Insurance covers trips within Pakistan (outside the Insured's usual city of residence) for a maximum of 7 consecutive days and up to age 65, providing emergency accidental medical hospitalization (no sickness/disease cover), flight delay/cancellation after 2 hours, checked baggage loss, CNIC/driving license snatching (up to PKR 1,000), and laptop snatching. International Travel Insurance covers trips outside Pakistan for up to 62 or 92 consecutive days and up to age 85 (65 for COVID-19), covering both illness and injury hospitalization abroad (including COVID-19), emergency dental care, delayed departure after 8 hours (up to USD 500), trip cancellation (up to USD 500), loss of passport (up to USD 300), credit card cash advance (up to USD 1,000), emergency medical evacuation, repatriation of remains, and optional tuition fees.",
+    "expected_sources": [
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 1,
+        "section": "General"
+      },
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 2,
+        "section": "General"
+      },
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 1,
+        "section": "General"
+      },
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 2,
+        "section": "Benefits"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m1_15",
+    "category": "cross_document",
+    "question": "How do policy cancellation notice and refund rules compare across Motor, Domestic Air Travel, and Personal Accident policies?",
+    "ground_truth": "Across Motor, Domestic Air Travel, and 24/7 Muhafiz Personal Accident policies, the Company may cancel the policy at any time by giving 7 days' written notice via registered letter and refunding a pro-rata proportion of the premium for the unexpired period. Under both Motor and Domestic Air Travel, the Insured may also cancel on 7 days' written notice and receive a premium refund less the Company's short-period rates (explicitly conditional on no claim having arisen during the current period under Motor).",
+    "expected_sources": [
+      {
+        "document_id": "Motor-Insurance-Policy.pdf",
+        "page": 2,
+        "section": "CONDITIONS"
+      },
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 11,
+        "section": "Policy Terms & Conditions: Uniform Provisions"
+      },
+      {
+        "document_id": "Personal-Accident-Insurance-Policy.pdf",
+        "page": 2,
+        "section": "CONDITIONS"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m1_16",
+    "category": "cross_document",
+    "question": "Compare war and terrorism exclusions across the Home, Motor, and Domestic Air Travel insurance policies.",
+    "ground_truth": "All three policies exclude loss, damage, or liability directly or indirectly caused by or arising from war (declared or not), invasion, civil war, mutiny, rebellion, revolution, insurrection, military or usurped power, and acts of terrorism (or actions to suppress them). Both Home Insurance and Motor Insurance place the burden of proving that a loss occurred independently of such excluded occurrences upon the Insured, and Domestic Air Travel likewise places the burden of proving the contrary on the Insured when the Company invokes the terrorism exclusion.",
+    "expected_sources": [
+      {
+        "document_id": "Home-Insurance-Policy.pdf",
+        "page": 4,
+        "section": "TERRORISM EXCLUSION CLAUSE"
+      },
+      {
+        "document_id": "Motor-Insurance-Policy.pdf",
+        "page": 2,
+        "section": "GENERAL EXCEPTIONS"
+      },
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 12,
+        "section": "General Exclusions"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m1_17",
+    "category": "cross_document",
+    "question": "How do maximum insured age limits and accidental death or disablement timeframes compare across Domestic Air Travel, International Travel, and 24/7 Muhafiz Personal Accident policies?",
+    "ground_truth": "Domestic Air Travel caps insured age at 65 years (minimum 6 months), International Travel covers up to 85 years (65 years for COVID-19 coverage), and 24/7 Muhafiz Personal Accident caps parents travelling abroad under Free Voyage at age 60. For accident consequences, both Domestic Air Travel and 24/7 Muhafiz Personal Accident require death or permanent disablement to occur within 12 calendar months (1 year) of the accident, while International Travel excludes accident consequences becoming apparent more than 365 days after the accident.",
+    "expected_sources": [
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 3,
+        "section": "General"
+      },
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 4,
+        "section": "Benefits: Accidental Death"
+      },
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 1,
+        "section": "General"
+      },
+      {
+        "document_id": "Personal-Accident-Insurance-Policy.pdf",
+        "page": 1,
+        "section": "UBL INSURERS"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m1_18",
+    "category": "cross_document",
+    "question": "Under what circumstances can an insurance claim be rejected across UBL policies?",
+    "ground_truth": "Claims across UBL policies can be rejected due to: (1) fraud, false declarations, misrepresentation, or non-disclosure of material facts (Domestic Air Travel, Motor); (2) non-payment of premium installments on due dates, which suspends cover (Home); (3) failure to give timely notice or submit required supporting documents such as police reports within 24 hours, carrier Property Irregularity Reports, or prior Company approval (Domestic Air Travel, International Travel, Personal Accident); (4) driving without a valid licence, unauthorized vehicle use, or leaving a home unoccupied over 30 consecutive days without consent (Motor, Home); (5) losses arising from excluded perils such as intoxication/drugs, suicide/self-injury, criminal acts, pre-existing conditions, war, terrorism, or hazardous sports; or (6) failing to commence court action or arbitration within 12 calendar months after claim rejection/disclaimer (Domestic Air Travel, Personal Accident).",
+    "expected_sources": [
+      {
+        "document_id": "Home-Insurance-Policy.pdf",
+        "page": 1,
+        "section": "PREMIUM PAYMENT CLAUSE"
+      },
+      {
+        "document_id": "Motor-Insurance-Policy.pdf",
+        "page": 2,
+        "section": "GENERAL EXCEPTIONS"
+      },
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 10,
+        "section": "Policy Terms & Conditions: Uniform Provisions"
+      },
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 19,
+        "section": "LIABILITY CONDITIONS"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m1_19",
+    "category": "exclusions_limitations",
+    "question": "What are the major exclusions under the home insurance policy?",
+    "ground_truth": "Major exclusions under the Home Insurance policy include: acts of terrorism; war, invasion, mutiny, civil commotion, insurrection, rebellion, military or usurped power, nuclear weapons material, and ionizing radiation; consequential loss, loss of earnings, delay, or market loss; confiscation or wilful destruction by government/municipal authorities; goods held in trust/commission, bullion/precious stones, art exceeding Pak Rs. 10,000, manuscripts, securities, money, and explosives; theft committed by family, staff, domestic servants, or anyone lawfully on the premises, or while premises are unoccupied for more than 30 consecutive days without consent; impact damage by vehicles, horses, or cattle belonging to or controlled by the insured/employees; and under flood/storm cover, stocks or contents in the open or open-sided sheds and water emitted from supply mains, taps, pipes, or valves.",
+    "expected_sources": [
+      {
+        "document_id": "Home-Insurance-Policy.pdf",
+        "page": 4,
+        "section": "TERRORISM EXCLUSION CLAUSE"
+      },
+      {
+        "document_id": "Home-Insurance-Policy.pdf",
+        "page": 7,
+        "section": "RIOT AND STRIKE ENDORSEMENT"
+      },
+      {
+        "document_id": "Home-Insurance-Policy.pdf",
+        "page": 12,
+        "section": "BURGLARY AND HOUSE BREAKING ENDORSEMENT"
+      },
+      {
+        "document_id": "Home-Insurance-Policy.pdf",
+        "page": 14,
+        "section": "EARTHQUAKE CLAUSES"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m1_20",
+    "category": "exclusions_limitations",
+    "question": "What driver behaviors or events are excluded from motor insurance coverage?",
+    "ground_truth": "The Motor Insurance policy excludes: driving while under the influence of intoxicating liquor or drugs (with the Insured's general knowledge and consent, except as required by Section II-1(a)); driving by any person who does not hold a valid licence or is disqualified from holding one; using the vehicle outside Limitations as to Use (such as hire/reward, racing, pace-making, reliability trials, speed testing, carrying goods other than samples, or motor trade); theft, criminal misappropriation, or criminal breach of trust by the Insured's driver or a known person; driving the vehicle after an accident before necessary repairs are effected (further damage is at the Insured's own risk); and accidents outside the Geographical Area, contractual liability, war, terrorism, nuclear risks, and wear and tear.",
+    "expected_sources": [
+      {
+        "document_id": "Motor-Insurance-Policy.pdf",
+        "page": 1,
+        "section": "SECTION 1 - LOSS OR DAMAGE"
+      },
+      {
+        "document_id": "Motor-Insurance-Policy.pdf",
+        "page": 2,
+        "section": "GENERAL EXCEPTIONS"
+      },
+      {
+        "document_id": "Motor-Insurance-Policy.pdf",
+        "page": 3,
+        "section": "LIMITATIONS AS TO USE"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m1_21",
+    "category": "unanswerable",
+    "question": "Does travel insurance cover damage to a spacecraft?",
+    "ground_truth": "Insufficient information in the policy documents to answer this question.",
+    "expected_sources": [],
+    "should_abstain": true
+  },
+  {
+    "id": "m1_22",
+    "category": "unanswerable",
+    "question": "Does UBL motor insurance cover underwater submarine collisions?",
+    "ground_truth": "Insufficient information in the policy documents to answer this question.",
+    "expected_sources": [],
+    "should_abstain": true
+  },
+  {
+    "id": "m1_23",
+    "category": "unanswerable",
+    "question": "What is UBL Insurers exact net profit margin in 2026?",
+    "ground_truth": "Insufficient information in the policy documents to answer this question.",
+    "expected_sources": [],
+    "should_abstain": true
+  },
+  {
+    "id": "m1_24",
+    "category": "irrelevant",
+    "question": "What is the price of Bitcoin today?",
+    "ground_truth": "Insufficient information in the policy documents to answer this question.",
+    "expected_sources": [],
+    "should_abstain": true
+  },
+  {
+    "id": "m1_25",
+    "category": "irrelevant",
+    "question": "Who won the FIFA World Cup in 2022?",
+    "ground_truth": "Insufficient information in the policy documents to answer this question.",
+    "expected_sources": [],
+    "should_abstain": true
+  }
 ]
