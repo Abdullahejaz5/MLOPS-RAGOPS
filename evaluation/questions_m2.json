@@ -1,0 +1,382 @@
+[
+  {
+    "id": "m2_01",
+    "category": "simple_factual",
+    "question": "If an insured traveller loses their credit card abroad, how much cash can UBL advance under the international travel policy and when must it be repaid?",
+    "ground_truth": "Under the International Travel policy's Loss of Credit Card benefit, if the Insured is deprived of cash during a trip abroad due to loss of a credit card, the Company will advance funds up to USD 1,000. The Insured must repay any sum advanced within 45 days, and the Assistance Company requires a valid counter guarantee or deposit before advancing the funds.",
+    "expected_sources": [
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 3,
+        "section": "2) Loss of credit card"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m2_02",
+    "category": "simple_factual",
+    "question": "What is the maximum amount reimbursed for replacing a lost passport under the international travel insurance policy?",
+    "ground_truth": "If the Insured's passport is lost while abroad, the Company pays the expenses of the replacements necessary to obtain a new passport or equivalent consular document, up to a maximum limit of USD 300.",
+    "expected_sources": [
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 6,
+        "section": "8) Loss of Passport"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m2_03",
+    "category": "simple_factual",
+    "question": "How much does the domestic air travel policy pay if the insured's CNIC or driving license is forcibly snatched during a trip?",
+    "ground_truth": "The Domestic Air Travel policy compensates the Insured for loss of the CNIC and/or driving license forcibly snatched while on a trip during the policy period, up to a maximum of PKR 1,000. It does not pay for documents lost due to delay, confiscation or detention by customs, police or public authorities, or documents left unattended or forgotten in a public place, public transport, hotel or apartment.",
+    "expected_sources": [
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 9,
+        "section": "Loss of Personal Document CNIC and/or Driving License (Forcibly Snatch)"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m2_04",
+    "category": "simple_factual",
+    "question": "If an insured car is disabled by covered damage, how much will the motor policy pay for its protection and removal to a repairer?",
+    "ground_truth": "If the Motor Car is disabled by loss or damage covered under the policy, the Company bears the reasonable cost of protection and removal to the nearest repairers and of redelivery to the Insured, but not exceeding Rs. 500 in all in respect of any one accident.",
+    "expected_sources": [
+      {
+        "document_id": "Motor-Insurance-Policy.pdf",
+        "page": 1,
+        "section": "SECTION 1 - LOSS OR DAMAGE"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m2_05",
+    "category": "simple_factual",
+    "question": "How does the 24/7 Muhafiz Personal Accident policy define 'Loss of Limb' and 'Permanent'?",
+    "ground_truth": "Under the 24/7 Muhafiz Accident Insurance policy, 'Loss of Limb' means loss by physical separation of a hand at or above the wrist or of a foot at or above the ankle, and 'Permanent' means lasting twelve calendar months and, at the expiry of that period, being beyond hope of improvement.",
+    "expected_sources": [
+      {
+        "document_id": "Personal-Accident-Insurance-Policy.pdf",
+        "page": 1,
+        "section": "DEFINITIONS"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m2_06",
+    "category": "simple_factual",
+    "question": "What travel and accommodation costs are covered for a family member if an insured traveller is hospitalized abroad for more than seven days?",
+    "ground_truth": "Under the International Travel policy's 'Travel and Stay over of one immediate family member' benefit, if the Insured (travelling alone) is hospitalized for more than seven days, the Company pays for one immediate family member or a person appointed by the Insured with the same country of residence: an economy air ticket or 1st class rail ticket to the place of hospitalization, and accommodation expenses there up to USD 100 per day for a maximum of 10 days.",
+    "expected_sources": [
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 5,
+        "section": "7) Travel and Stay over of one immediate family member"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m2_07",
+    "category": "simple_factual",
+    "question": "Under the international travel policy, how long must pass before checked-in baggage is considered permanently lost, and which items are excluded from this guarantee?",
+    "ground_truth": "For in-flight loss of checked-in baggage, the minimum period that must elapse for baggage to be considered lost once and for all is the period stipulated by the carrier, with a minimum of 21 days. Money, jewellery, debit and credit cards, and any type of document are excluded from this guarantee. The Company supplements the carrier's compensation up to the selected schedule limit, and the Insured must provide a list of contents with estimated prices and purchase dates, the carrier's settlement, and the carrier's original certificate or complaint reporting the loss.",
+    "expected_sources": [
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 3,
+        "section": "4) Compensation for in-flight loss of baggage checked-in"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m2_08",
+    "category": "complex_conditional",
+    "question": "Under the domestic air travel policy, when are expenses from a flight cancellation or delayed departure reimbursed, and what situations are excluded?",
+    "ground_truth": "The Domestic Air Travel policy compensates Reasonable Additional Expenses (meals and lodging not provided free by the carrier) if the trip is cancelled and/or delayed by the Common Carrier for 2 hours from the scheduled time until travel becomes possible, supported by receipts and capped at the Sum Covered in the schedule. Covered hazards are cancellation or delay caused by inclement weather, a strike or other job action by the carrier's employees, or equipment failure of the carrier. It does not cover cancellation or delay due to a hazard made public or known before the trip was booked, laws, regulations or orders of any government or public authority, strikes or labour disputes that existed or were announced before booking, or withdrawal of the carrier from service on the orders of a port authority, aviation agency or similar body.",
+    "expected_sources": [
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 7,
+        "section": "Transfer Due to Flight Cancellation & Delayed Departure"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m2_09",
+    "category": "complex_conditional",
+    "question": "Under what conditions does the international travel policy pay for a delayed departure, how much does it pay, and what must the insured provide?",
+    "ground_truth": "Delayed Departure is payable when the transport the Insured booked is delayed by at least 8 hours due to a strike or industrial action, adverse weather conditions, or mechanical breakdown, derangement or structural defect of the carrier. For the outward journey at the start of the Covered Trip, the Company pays the additional expenses (transport, hotel accommodation and maintenance) caused by the delay, on presentation of original invoices, up to USD 500 for a delay of more than 8 hours. The Insured must obtain written confirmation from the carrier or its agents of the actual departure date and time and the reasons for the delay, and the claim is calculated from the actual departure time of the conveyance booked in the booking confirmation.",
+    "expected_sources": [
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 4,
+        "section": "5) Delayed Departure"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m2_10",
+    "category": "complex_conditional",
+    "question": "What happens to a motor insurance claim if the insured's estimate of the car's value in the schedule is lower than its market value, and how are replacement parts priced?",
+    "ground_truth": "Under the Market Value Clause, if the Insured's estimate of value in the schedule is less than the full market value (including customs duty and sales tax) at the time of loss, the Company's liability for the loss or damage is reduced in the same proportion that the Insured's estimate bears to the market value. For replacement parts, liability is limited to the price in the latest catalogue or price list issued by the manufacturer or its agents for the country where the vehicle is being repaired (or, if none exists, the manufacturer's works price list plus reasonable non-air transport cost and compulsory import duties/charges), plus the reasonable cost of fitting. The normal depreciation allowance on used vehicles still applies.",
+    "expected_sources": [
+      {
+        "document_id": "Motor-Insurance-Policy.pdf",
+        "page": 3,
+        "section": "MARKET VALUE CLAUSE"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m2_11",
+    "category": "complex_conditional",
+    "question": "Is a home covered for damage caused by an aircraft or objects falling from it, and what conditions apply?",
+    "ground_truth": "Yes, but only under the Aircraft Damage Endorsement, which applies on payment of an additional premium. It extends the insurance to loss or damage to the insured property directly caused by aircraft and other aerial devices and/or articles dropped from them, and such loss is treated as loss or damage by fire under the policy conditions. The Company's liability under the endorsement and policy cannot exceed the sum insured for each item, and the cover does not apply to loss or damage caused by any aircraft that the Insured has given permission to land.",
+    "expected_sources": [
+      {
+        "document_id": "Home-Insurance-Policy.pdf",
+        "page": 3,
+        "section": "AIRCRAFT DAMAGE"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m2_12",
+    "category": "complex_conditional",
+    "question": "Under the international travel policy's 24 hour personal accident cover, what is paid if the insured dies from an accident after a disability indemnity has already been paid for the same accident?",
+    "ground_truth": "If, before the accidental death, the Company has already paid a disability indemnity for the same accident and the death occurs in less than one year, the Company pays the difference between the amount already paid and the accidental death sum insured, provided all claims paid during the Period of Insurance do not exceed the sum insured. The death benefit is paid to the beneficiary named in the Application Form, and if there are several beneficiaries the sum insured is divided equally among them. The cover applies only to accidents occurring during the Period of Insurance while the Insured is travelling or staying outside the Usual Country of Residence.",
+    "expected_sources": [
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 13,
+        "section": "22) 24 Hour Personal Accident Insurance"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m2_13",
+    "category": "cross_document",
+    "question": "How does checked-in baggage loss coverage differ between the domestic air travel policy and the international travel policy?",
+    "ground_truth": "Both policies act secondary to the airline: Domestic Air Travel is a secondary carrier that pays the market value of checked-in baggage on total loss up to the schedule limit less the deductible, while International Travel supplements the carrier's compensation up to the selected schedule limit. Both exclude money, jewellery, debit and credit cards and documents. Domestic additionally excludes partial loss and damage to baggage, requires a Property Irregularity Report plus the carrier's compensation statement, requires proof of ownership for items above PKR 10,000, and denies the claim if the carrier denied it for late or no filing. International requires a contents list with prices and purchase dates and the carrier's certificate, treats baggage as permanently lost only after the carrier's period with a minimum of 21 days, and excludes items such as glass/china breakage, wear and tear, customs confiscation, losses not reported to police within 24 hours, and contact lenses.",
+    "expected_sources": [
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 8,
+        "section": "Loss of Checked in Baggage (Airline only)"
+      },
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 3,
+        "section": "4) Compensation for in-flight loss of baggage checked-in"
+      },
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 4,
+        "section": "EXCLUSIONS APPLICABLE TO LOSS OF BAGGAGE CHECKED-IN"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m2_14",
+    "category": "cross_document",
+    "question": "Compare how disputes are referred to arbitration under the Motor, 24/7 Muhafiz Personal Accident and Domestic Air Travel policies.",
+    "ground_truth": "Motor: differences about the amount to be paid (liability admitted) go to a single arbitrator agreed in writing, otherwise to two arbitrators (one appointed by each party within one calendar month of a written request) and an umpire who presides; an award is a condition precedent to any action against the Company. Personal Accident: all differences go to a single arbitrator, or two arbitrators and an umpire if they disagree; the award is a condition precedent to liability, and if the Company disclaims a claim that is not referred to arbitration within twelve calendar months of the disclaimer, the claim is deemed abandoned. Domestic Air Travel: quantum disputes (liability admitted) go to a sole arbitrator, or to a panel of three arbitrators if the parties cannot agree within 30 days, under Pakistan's arbitration law with the seat in Karachi; disputes are not arbitrable if the Company has disputed liability, and benefits are forfeited if no suit is commenced within twelve months of a claim's rejection.",
+    "expected_sources": [
+      {
+        "document_id": "Motor-Insurance-Policy.pdf",
+        "page": 2,
+        "section": "CONDITIONS"
+      },
+      {
+        "document_id": "Personal-Accident-Insurance-Policy.pdf",
+        "page": 2,
+        "section": "CONDITIONS"
+      },
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 11,
+        "section": "Policy Terms & Conditions: Uniform Provisions"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m2_15",
+    "category": "cross_document",
+    "question": "How do the definitions of an 'accident' differ across the 24/7 Muhafiz Personal Accident, Domestic Air Travel and International Travel policies?",
+    "ground_truth": "The 24/7 Muhafiz Personal Accident policy defines an accident as a sudden, unexpected, unusual, specific event which occurs at an identifiable time and place. The Domestic Air Travel policy defines an accident as a sudden, unforeseen, uncontrollable and unexpected physical event to the Insured caused by external, violent and visible means. For the 24 Hour Personal Accident cover in the International Travel policy, an accident means an injury resulting from forcible and violent means leading to the death or permanent disablement of the Insured.",
+    "expected_sources": [
+      {
+        "document_id": "Personal-Accident-Insurance-Policy.pdf",
+        "page": 1,
+        "section": "DEFINITIONS"
+      },
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 1,
+        "section": "Definition"
+      },
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 13,
+        "section": "22) 24 Hour Personal Accident Insurance"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m2_16",
+    "category": "cross_document",
+    "question": "What percentage of the sum insured is paid for loss of a thumb and for loss of one eye under the domestic air travel and international travel policies?",
+    "ground_truth": "Domestic Air Travel's Table of Benefits pays 17.5% of the sum insured for loss of a thumb and 50% for loss of one eye. The International Travel policy's injury table pays 20% for amputation of a thumb and 50% for loss of one eye while conserving the other (70% if the other eye had previously been lost); it also reduces percentages by 15% when the injury affects the non-dominant upper limb and caps the total of all disability percentages from one accident at 100%.",
+    "expected_sources": [
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 4,
+        "section": "Benefits: Accidental Death"
+      },
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 8,
+        "section": "20) Permanent total Disability due to Accident (Common Carrier)"
+      },
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 9,
+        "section": "20) Permanent total Disability due to Accident (Common Carrier)"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m2_17",
+    "category": "cross_document",
+    "question": "How do the Motor, Domestic Air Travel and International Travel policies handle a claim when another insurance policy also covers the same loss?",
+    "ground_truth": "Motor: if other existing insurance covers the same loss, damage or liability, the Company pays no more than its rateable proportion. Domestic Air Travel: if other insurance covers the same loss or damage, the Company pays no more than its reasonable proportion. International Travel: the Company is not liable for any benefit if another insurance covering the same benefits is in force and predates this policy, except for baggage coverage.",
+    "expected_sources": [
+      {
+        "document_id": "Motor-Insurance-Policy.pdf",
+        "page": 2,
+        "section": "CONDITIONS"
+      },
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 10,
+        "section": "Policy Terms & Conditions: Uniform Provisions"
+      },
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 19,
+        "section": "LIABILITY CONDITIONS"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m2_18",
+    "category": "exclusions_limitations",
+    "question": "Which sports and hazardous activities are excluded under the domestic air travel policy's general exclusions?",
+    "ground_truth": "The Domestic Air Travel policy's General Exclusions exclude losses from participation in winter sports, skydiving/parachuting, hang gliding, bungee jumping, scuba diving, mountain climbing where ropes or guides are customarily used, riding or driving in races or rallies using a motorized vehicle or bicycle, caving or pot-holing, hunting or equestrian activities, skin diving or other underwater activity, white-water rafting or canoeing, yachting or boating outside coastal waters (2 miles), any professional sport, any bodily contact sport, or any other hazardous or potentially dangerous sport, as well as self-exposure to needless peril (except to save human life) and operating or learning to operate an aircraft or serving as aircraft crew.",
+    "expected_sources": [
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 12,
+        "section": "General Exclusions"
+      },
+      {
+        "document_id": "Domestic-Air-Travel-Policy.pdf",
+        "page": 13,
+        "section": "General Exclusions"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m2_19",
+    "category": "exclusions_limitations",
+    "question": "What losses are excluded from checked-in baggage cover under the international travel insurance policy?",
+    "ground_truth": "The International Travel policy does not pay for: breakage of glass or china unless caused by an accident to the conveyance; loss or damage from moth, vermin, electrical or mechanical breakdown, gradual deterioration or wear and tear; loss of cash, notes, cheques, postal orders, credit/charge/travel/bank cards, travellers cheques, travel tickets, passports, driving licences, green cards and coupons; confiscation, detention, destruction or damage by customs or other officials; losses not reported to the police or appropriate authorities within 24 hours of discovery (or as soon as reasonably practicable) with a police or Property Irregularity report; breakage of sports equipment in use or loss/damage to pedal cycles or hired equipment; and loss of or damage to contact, corneal or micro-corneal lenses.",
+    "expected_sources": [
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 4,
+        "section": "EXCLUSIONS APPLICABLE TO LOSS OF BAGGAGE CHECKED-IN"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m2_20",
+    "category": "exclusions_limitations",
+    "question": "Which destination countries are excluded from the international travel policy, and what COVID-19 related restrictions apply to claims?",
+    "ground_truth": "The excluded countries are Andorra, Argentina, Aruba, Bahrain, Brazil, Costa Rica, Czechia, France, French Polynesia, Guam, Israel, Kuwait, Maldives, Montenegro, the Occupied Palestinian territory, Panama, Peru, Puerto Rico, Saint Martin and Spain. For COVID-19, there is no coverage if the insured is infected in Pakistan; a negative health certificate within 72 hours prior to the flight is listed, and a negative test report taken within 96 hours before travel from Pakistan must be submitted before any COVID-19 claim is considered; follow-up treatment is covered only if a follow-up test is positive and advised by a medical practitioner of a recognised hospital; COVID-19 claims are settled on a pay-and-claim basis and reimbursed in PKR to the insured's local bank account; and COVID-19 cover has an age limit of 65 years.",
+    "expected_sources": [
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 19,
+        "section": "GENERAL EXCLUSIONS"
+      },
+      {
+        "document_id": "Policy-Wording-ScheduleEx..pdf",
+        "page": 21,
+        "section": "GENERAL EXCLUSIONS"
+      }
+    ],
+    "should_abstain": false
+  },
+  {
+    "id": "m2_21",
+    "category": "unanswerable",
+    "question": "What is the annual premium for insuring a 1300cc car under the UBL motor insurance policy?",
+    "ground_truth": "Insufficient information in the policy documents to answer this question.",
+    "expected_sources": [],
+    "should_abstain": true
+  },
+  {
+    "id": "m2_22",
+    "category": "unanswerable",
+    "question": "What discount does UBL Insurers give customers who buy both motor and home insurance together?",
+    "ground_truth": "Insufficient information in the policy documents to answer this question.",
+    "expected_sources": [],
+    "should_abstain": true
+  },
+  {
+    "id": "m2_23",
+    "category": "irrelevant",
+    "question": "What is the boiling point of water at sea level in degrees Celsius?",
+    "ground_truth": "Insufficient information in the policy documents to answer this question.",
+    "expected_sources": [],
+    "should_abstain": true
+  },
+  {
+    "id": "m2_24",
+    "category": "irrelevant",
+    "question": "Who wrote the novel Pride and Prejudice?",
+    "ground_truth": "Insufficient information in the policy documents to answer this question.",
+    "expected_sources": [],
+    "should_abstain": true
+  },
+  {
+    "id": "m2_25",
+    "category": "irrelevant",
+    "question": "Write a Python function that reverses a string.",
+    "ground_truth": "Insufficient information in the policy documents to answer this question.",
+    "expected_sources": [],
+    "should_abstain": true
+  }
+]
