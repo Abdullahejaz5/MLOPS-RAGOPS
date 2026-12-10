@@ -1,0 +1,138 @@
+
+======================================================================
+FAULT TEST #3: LLM API unavailable - unreachable LLM base URL (timeouts -> bounded retries)
+======================================================================
+request_id: m2-fault-333c0bb8-6a5e-4f93-9fd4-05d28ca77fd4
+POST /query -> HTTP 503 in 12559.7 ms
+Retry-After header: 2
+Body: {"detail":"Generation HTTP 503: {\"detail\":\"LLM provider unavailable. Please retry later.\",\"error_type\":\"llm_timeout\",\"request_id\":\"m2-fault-333c0bb8-6a5e-4f93-9fd4-05d28ca77fd4\"}","error_type":"llm_timeout","request_id":"m2-fault-333c0bb8-6a5e-4f93-9fd4-05d28ca77fd4"}
+Health after failure: {'gateway(nginx)': 200, 'generation(nginx)': 200}
+Loki: 11 log lines for this request_id, 3 'LLM call failed' attempt logs:
+  {"timestamp": "2026-12-10T15:37:35.705299+00:00", "level": "INFO", "service": "embedding", "request_id": "m2-fault-333c0bb8-6a5e-4f93-9fd4-05d28ca77fd4", "message": "Embedded 1 text(s)", "latency_ms": 55.87, "retrieved_doc_ids": null, "error": null}
+  {"timestamp": "2026-12-10T15:37:35.717097+00:00", "level": "INFO", "service": "retrieval", "request_id": "m2-fault-333c0bb8-6a5e-4f93-9fd4-05d28ca77fd4", "message": "Retrieved 5 chunk(s), max_score=0.7684, sufficient_context=True", "latency_ms": 71.49, "retrieved_doc_ids": ["Policy-Wording-ScheduleEx..pdf#p6", "Domestic-Air-Travel-Policy.pdf#p15", "Policy-Wording-ScheduleEx..pdf#p4", "Policy-Wordi
+  {"timestamp": "2026-12-10T15:37:38.783631+00:00", "level": "WARNING", "service": "generation", "request_id": "m2-fault-333c0bb8-6a5e-4f93-9fd4-05d28ca77fd4", "message": "LLM call failed (attempt 1/3, retrying=True)", "latency_ms": null, "retrieved_doc_ids": null, "error": "ConnectTimeout: "}
+  {"timestamp": "2026-12-10T15:37:42.788048+00:00", "level": "WARNING", "service": "generation", "request_id": "m2-fault-333c0bb8-6a5e-4f93-9fd4-05d28ca77fd4", "message": "LLM call failed (attempt 2/3, retrying=True)", "latency_ms": null, "retrieved_doc_ids": null, "error": "ConnectTimeout: "}
+  {"timestamp": "2026-12-10T15:37:47.793010+00:00", "level": "WARNING", "service": "generation", "request_id": "m2-fault-333c0bb8-6a5e-4f93-9fd4-05d28ca77fd4", "message": "LLM call failed (attempt 3/3, retrying=False)", "latency_ms": null, "retrieved_doc_ids": null, "error": "ConnectTimeout: "}
+  {"timestamp": "2026-12-10T15:37:47.794228+00:00", "level": "ERROR", "service": "generation", "request_id": "m2-fault-333c0bb8-6a5e-4f93-9fd4-05d28ca77fd4", "message": "LLM provider unavailable after bounded retries; returning 503", "latency_ms": 12063.81, "retrieved_doc_ids": null, "error": "ConnectTimeout: "}
+  {"timestamp": "2026-12-10T15:37:47.802799+00:00", "level": "ERROR", "service": "gateway", "request_id": "m2-fault-333c0bb8-6a5e-4f93-9fd4-05d28ca77fd4", "message": "Query failed in downstream service", "latency_ms": 12161.05, "retrieved_doc_ids": null, "error": "Generation HTTP 503: {\"detail\":\"LLM provider unavailable. Please retry later.\",\"error_type\":\"llm_timeout\",\"request_id\":\"m2-fau
+  {"timestamp":"2026-12-10T15:37:35+00:00","level":"INFO","service":"nginx","request_id":"m2-fault-333c0bb8-6a5e-4f93-9fd4-05d28ca77fd4","message":"POST /embed 200","status":200,"upstream":"172.18.0.3:8001","upstream_status":"200","request_time_s":0.059,"upstream_time_s":"0.059"}
+  {"timestamp":"2026-12-10T15:37:35+00:00","level":"INFO","service":"nginx","request_id":"m2-fault-333c0bb8-6a5e-4f93-9fd4-05d28ca77fd4","message":"POST /retrieve 200","status":200,"upstream":"172.18.0.14:8002","upstream_status":"200","request_time_s":0.074,"upstream_time_s":"0.073"}
+  {"timestamp":"2026-12-10T15:37:47+00:00","level":"INFO","service":"nginx","request_id":"m2-fault-333c0bb8-6a5e-4f93-9fd4-05d28ca77fd4","message":"POST /generate 503","status":503,"upstream":"172.18.0.4:8003","upstream_status":"503","request_time_s":12.075,"upstream_time_s":"12.075"}
+  {"timestamp":"2026-12-10T15:37:47+00:00","level":"INFO","service":"nginx","request_id":"m2-fault-333c0bb8-6a5e-4f93-9fd4-05d28ca77fd4","message":"POST /query 503","status":503,"upstream":"172.18.0.2:8000","upstream_status":"503","request_time_s":12.165,"upstream_time_s":"12.165"}
+
+
+======================================================================
+FAULT TEST #3: LLM API unavailable - invalid GROQ_API_KEY against the real Groq endpoint (401, non-retryable)
+======================================================================
+request_id: m2-fault-973ff0a5-059f-4793-9852-755585687145
+POST /query -> HTTP 503 in 753.7 ms
+Retry-After header: 2
+Body: {"detail":"Generation HTTP 503: {\"detail\":\"LLM provider unavailable. Please retry later.\",\"error_type\":\"llm_http_401\",\"request_id\":\"m2-fault-973ff0a5-059f-4793-9852-755585687145\"}","error_type":"llm_http_401","request_id":"m2-fault-973ff0a5-059f-4793-9852-755585687145"}
+Health after failure: {'gateway(nginx)': 200, 'generation(nginx)': 200}
+Loki: 9 log lines for this request_id, 1 'LLM call failed' attempt logs:
+  {"timestamp": "2026-12-10T15:38:02.853561+00:00", "level": "INFO", "service": "embedding", "request_id": "m2-fault-973ff0a5-059f-4793-9852-755585687145", "message": "Embedded 1 text(s)", "latency_ms": 43.77, "retrieved_doc_ids": null, "error": null}
+  {"timestamp": "2026-12-10T15:38:02.865959+00:00", "level": "INFO", "service": "retrieval", "request_id": "m2-fault-973ff0a5-059f-4793-9852-755585687145", "message": "Retrieved 5 chunk(s), max_score=0.7684, sufficient_context=True", "latency_ms": 58.14, "retrieved_doc_ids": ["Policy-Wording-ScheduleEx..pdf#p6", "Domestic-Air-Travel-Policy.pdf#p15", "Policy-Wording-ScheduleEx..pdf#p4", "Policy-Wordi
+  {"timestamp": "2026-12-10T15:38:03.222192+00:00", "level": "WARNING", "service": "generation", "request_id": "m2-fault-973ff0a5-059f-4793-9852-755585687145", "message": "LLM call failed (attempt 1/3, retrying=False)", "latency_ms": null, "retrieved_doc_ids": null, "error": "HTTP 401: {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_api_key\"}}\n"}
+  {"timestamp": "2026-12-10T15:38:03.222569+00:00", "level": "ERROR", "service": "generation", "request_id": "m2-fault-973ff0a5-059f-4793-9852-755585687145", "message": "LLM provider unavailable after bounded retries; returning 503", "latency_ms": 349.45, "retrieved_doc_ids": null, "error": "HTTP 401: {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"invalid_a
+  {"timestamp": "2026-12-10T15:38:03.224772+00:00", "level": "ERROR", "service": "gateway", "request_id": "m2-fault-973ff0a5-059f-4793-9852-755585687145", "message": "Query failed in downstream service", "latency_ms": 418.83, "retrieved_doc_ids": null, "error": "Generation HTTP 503: {\"detail\":\"LLM provider unavailable. Please retry later.\",\"error_type\":\"llm_http_401\",\"request_id\":\"m2-faul
+  {"timestamp":"2026-12-10T15:38:02+00:00","level":"INFO","service":"nginx","request_id":"m2-fault-973ff0a5-059f-4793-9852-755585687145","message":"POST /embed 200","status":200,"upstream":"172.18.0.3:8001","upstream_status":"200","request_time_s":0.046,"upstream_time_s":"0.046"}
+  {"timestamp":"2026-12-10T15:38:02+00:00","level":"INFO","service":"nginx","request_id":"m2-fault-973ff0a5-059f-4793-9852-755585687145","message":"POST /retrieve 200","status":200,"upstream":"172.18.0.14:8002","upstream_status":"200","request_time_s":0.060,"upstream_time_s":"0.059"}
+  {"timestamp":"2026-12-10T15:38:03+00:00","level":"INFO","service":"nginx","request_id":"m2-fault-973ff0a5-059f-4793-9852-755585687145","message":"POST /generate 503","status":503,"upstream":"172.18.0.4:8003","upstream_status":"503","request_time_s":0.354,"upstream_time_s":"0.353"}
+  {"timestamp":"2026-12-10T15:38:03+00:00","level":"INFO","service":"nginx","request_id":"m2-fault-973ff0a5-059f-4793-9852-755585687145","message":"POST /query 503","status":503,"upstream":"172.18.0.2:8000","upstream_status":"503","request_time_s":0.421,"upstream_time_s":"0.421"}
+
+
+======================================================================
+FAULT TEST #6: High concurrent load (backpressure, load balancing, alerts)
+======================================================================
+200 users for 180s against 2 replicas of gateway/retrieval/generation/embedding (MOCK_LLM=true, MAX_CONCURRENT_REQUESTS per gateway replica from .env/default 32)
+Locust aggregated: requests=7746, failures=5301, median=2000ms, avg=3455ms, p95=7100ms, p99=8900ms, rps=43.3
+Locust failures by type:
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/query [policy],CatchResponseError('HTTP 503'),4783,2026-12-10T15:38:36Z,2026-12-10T15:41:30Z
+POST,/query [out-of-scope],CatchResponseError('HTTP 503'),518,2026-12-10T15:38:36Z,2026-12-10T15:41:29Z
+
+Nginx /query status codes: {200: 2446, 503: 5307, 499: 130}
+Nginx upstream distribution across gateway replicas: {'172.18.0.18:8000': 3926, '172.18.0.2:8000': 3957}
+Prometheus alert timeline (10s polls):
+  t+   0s firing=['HighErrorRate'] pending=['HighQueryLatency']
+  t+  11s firing=['HighErrorRate'] pending=['HighQueryLatency', 'ServiceUnavailable']
+  t+  22s firing=['HighErrorRate'] pending=['HighQueryLatency']
+  t+  32s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+  43s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+  53s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+  64s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+  75s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+  85s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+  96s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+ 106s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+ 118s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+ 128s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+ 139s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+ 150s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+ 161s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+ 171s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+ 182s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+  t+ 192s firing=['HighErrorRate', 'HighQueryLatency'] pending=[]
+Alerts that fired: ['HighErrorRate', 'HighQueryLatency']
+Alertmanager alerts: [('HighErrorRate', 'active'), ('HighQueryLatency', 'active')]
+Containers crashed/restarted/OOM during test: NONE
+
+
+======================================================================
+FAULT TEST #7: Relevant context unavailable
+======================================================================
+Q: What is the price of Bitcoin today?
+request_id: m2-fault-9cbe070b-932c-44e9-b36f-d476b8527b0a
+HTTP 200 in 342.4 ms
+Response: {
+ "request_id": "m2-fault-9cbe070b-932c-44e9-b36f-d476b8527b0a",
+ "answer": "Insufficient information in the policy documents to answer this question.",
+ "abstained": true,
+ "citations": [],
+ "retrieved_contexts": [],
+ "timings_ms": {
+  "retrieval": 46.22,
+  "retrieval_service": 40.99,
+  "generation": 5.21,
+  "generation_service": 0.04,
+  "total": 51.5,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "estimated_cost_usd": 0.0
+ }
+}
+Abstention path: retrieval similarity threshold (LLM not called)
+Loki logs:
+  {"timestamp": "2026-12-10T15:41:52.478726+00:00", "level": "INFO", "service": "embedding", "request_id": "m2-fault-9cbe070b-932c-44e9-b36f-d476b8527b0a", "message": "Embedded 1 text(s)", "latency_ms": 27.99, "retrieved_doc_ids": null, "error": null}
+  {"timestamp": "2026-12-10T15:41:52.488263+00:00", "level": "INFO", "service": "retrieval", "request_id": "m2-fault-9cbe070b-932c-44e9-b36f-d476b8527b0a", "message": "Retrieved 0 chunk(s), max_score=0.5185, sufficient_context=False", "latency_ms": 40.99, "retrieved_doc_ids": [], "error": null}
+  {"timestamp": "2026-12-10T15:41:52.493724+00:00", "level": "INFO", "service": "generation", "request_id": "m2-fault-9cbe070b-932c-44e9-b36f-d476b8527b0a", "message": "Abstained: insufficient retrieved context (LLM not called)", "latency_ms": 0.04, "retrieved_doc_ids": null, "error": null}
+  {"timestamp": "2026-12-10T15:41:52.495434+00:00", "level": "INFO", "service": "gateway", "request_id": "m2-fault-9cbe070b-932c-44e9-b36f-d476b8527b0a", "message": "Query answered (abstained=True, chunks=0)", "latency_ms": 51.5, "retrieved_doc_ids": [], "error": null}
+  {"timestamp":"2026-12-10T15:41:52+00:00","level":"INFO","service":"nginx","request_id":"m2-fault-9cbe070b-932c-44e9-b36f-d476b8527b0a","message":"POST /embed 200","status":200,"upstream":"172.18.0.3:8001","upstream_status":"200","request_time_s":0.030,"upstream_time_s":"0.031"}
+  {"timestamp":"2026-12-10T15:41:52+00:00","level":"INFO","service":"nginx","request_id":"m2-fault-9cbe070b-932c-44e9-b36f-d476b8527b0a","message":"POST /generate 200","status":200,"upstream":"172.18.0.4:8003","upstream_status":"200","request_time_s":0.003,"upstream_time_s":"0.003"}
+  {"timestamp":"2026-12-10T15:41:52+00:00","level":"INFO","service":"nginx","request_id":"m2-fault-9cbe070b-932c-44e9-b36f-d476b8527b0a","message":"POST /query 200","status":200,"upstream":"172.18.0.2:8000","upstream_status":"200","request_time_s":0.054,"upstream_time_s":"0.054"}
+  {"timestamp":"2026-12-10T15:41:52+00:00","level":"INFO","service":"nginx","request_id":"m2-fault-9cbe070b-932c-44e9-b36f-d476b8527b0a","message":"POST /retrieve 200","status":200,"upstream":"172.18.0.14:8002","upstream_status":"200","request_time_s":0.042,"upstream_time_s":"0.042"}
+
+Q: Does travel insurance cover damage to a spacecraft?
+request_id: m2-fault-9b2eaf63-625b-41b4-b8ce-cd7e247d429e
+HTTP 200 in 993.7 ms
+Response: {
+ "request_id": "m2-fault-9b2eaf63-625b-41b4-b8ce-cd7e247d429e",
+ "answer": "Insufficient information in the policy documents to answer this question.",
+ "abstained": true,
+ "citations": [],
+ "retrieved_contexts": [
+  "EXCLUSIONS APPLICABLE TO LOSS OF BAGGAGE CHECKED-IN: The Company shall not be liable for: 1. Breakage of glass or china unless caused by an accident to the conveyance in which the Insured is travelling; 2. Loss or damage caused by moth, vermin, electrical or mechanical breakdown, machinery breakdown, gradual deterioration or wear and tear (this does not apply to the loss of or damage to any item resulting from wear and tear to a clasp, setting or other fastening. carrier or container); 3. Loss of cash, bank or currency notes, checks, postal orders, credit cards, charge cards, travel cards, bankers cards, travellers checks, travel tickets, passports, driving licences, green cards and petrol or other coupons; 4. Claims resulting from confiscation, requisition, detention, destruction or damage by customs authorities or other such officials; 5. Losses which are not reported to the Police or appropriate authorities within 24 hours of discovery or as soon as is reasonably practicable, and a Police or Property Irregularity report obtained; 6. Breakage of sports equipment whilst in use or loss of or damage to pedal cycles or hired equipment; 7. Loss of or damage to contact, corneal or micro-corneal lenses. 5) Delayed Departure: In the event that transport services on 
+Abstention path: grounded LLM prompt (context passed threshold)
+Loki logs:
+  {"timestamp": "2026-12-10T15:42:01.263074+00:00", "level": "INFO", "service": "embedding", "request_id": "m2-fault-9b2eaf63-625b-41b4-b8ce-cd7e247d429e", "message": "Embedded 1 text(s)", "latency_ms": 25.7, "retrieved_doc_ids": null, "error": null}
+  {"timestamp": "2026-12-10T15:42:01.270200+00:00", "level": "INFO", "service": "retrieval", "request_id": "m2-fault-9b2eaf63-625b-41b4-b8ce-cd7e247d429e", "message": "Retrieved 5 chunk(s), max_score=0.7343, sufficient_context=True", "latency_ms": 36.87, "retrieved_doc_ids": ["Policy-Wording-ScheduleEx..pdf#p4", "Policy-Wording-ScheduleEx..pdf#p12", 
+  {"timestamp": "2026-12-10T15:42:01.949994+00:00", "level": "INFO", "service": "generation", "request_id": "m2-fault-9b2eaf63-625b-41b4-b8ce-cd7e247d429e", "message": "Generated answer (abstained=True, mock=False, in_tokens=2662, out_tokens=51, cost_usd=0.000215)", "latency_ms": 671.53, "retrieved_doc_ids": [], "error": null}
+  {"timestamp": "2026-12-10T15:42:01.953375+00:00", "level": "INFO", "service": "gateway", "request_id": "m2-fault-9b2eaf63-625b-41b4-b8ce-cd7e247d429e", "message": "Query answered (abstained=True, chunks=5)", "latency_ms": 723.09, "retrieved_doc_ids": ["Policy-Wording-ScheduleEx..pdf#p4", "Policy-Wording-ScheduleEx..pdf#p12", "Policy-Wording-Schedul
+  {"timestamp":"2026-12-10T15:42:01+00:00","level":"INFO","service":"nginx","request_id":"m2-fault-9b2eaf63-625b-41b4-b8ce-cd7e247d429e","message":"POST /embed 200","status":200,"upstream":"172.18.0.3:8001","upstream_status":"200","request_time_s":0.027,"upstream_time_s":"0.027"}
+  {"timestamp":"2026-12-10T15:42:01+00:00","level":"INFO","service":"nginx","request_id":"m2-fault-9b2eaf63-625b-41b4-b8ce-cd7e247d429e","message":"POST /generate 200","status":200,"upstream":"172.18.0.4:8003","upstream_status":"200","request_time_s":0.674,"upstream_time_s":"0.674"}
+  {"timestamp":"2026-12-10T15:42:01+00:00","level":"INFO","service":"nginx","request_id":"m2-fault-9b2eaf63-625b-41b4-b8ce-cd7e247d429e","message":"POST /query 200","status":200,"upstream":"172.18.0.2:8000","upstream_status":"200","request_time_s":0.726,"upstream_time_s":"0.726"}
+  {"timestamp":"2026-12-10T15:42:01+00:00","level":"INFO","service":"nginx","request_id":"m2-fault-9b2eaf63-625b-41b4-b8ce-cd7e247d429e","message":"POST /retrieve 200","status":200,"upstream":"172.18.0.14:8002","upstream_status":"200","request_time_s":0.038,"upstream_time_s":"0.038"}
+
+
+Saved evidence to D:\Documents\mlops_ragops\fault_tests\m2_results.txt and D:\Documents\mlops_ragops\fault_tests\evidence/
+ALL MEMBER 2 FAULT TESTS PASSED
