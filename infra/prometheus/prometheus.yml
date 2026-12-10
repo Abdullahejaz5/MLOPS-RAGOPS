@@ -1,0 +1,88 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+  external_labels:
+    project: mlops-ragops
+
+rule_files:
+  - /etc/prometheus/alert_rules.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+scrape_configs:
+  # Scalable stateless services: DNS service discovery returns one target per
+  # replica, so every replica created by `--scale` is scraped individually.
+  - job_name: gateway
+    dns_sd_configs:
+      - names: ["gateway"]
+        type: A
+        port: 8000
+        refresh_interval: 5s
+    relabel_configs:
+      - target_label: service
+        replacement: gateway
+
+  - job_name: embedding
+    dns_sd_configs:
+      - names: ["embedding"]
+        type: A
+        port: 8001
+        refresh_interval: 5s
+    relabel_configs:
+      - target_label: service
+        replacement: embedding
+
+  - job_name: retrieval
+    dns_sd_configs:
+      - names: ["retrieval"]
+        type: A
+        port: 8002
+        refresh_interval: 5s
+    relabel_configs:
+      - target_label: service
+        replacement: retrieval
+
+  - job_name: generation
+    dns_sd_configs:
+      - names: ["generation"]
+        type: A
+        port: 8003
+        refresh_interval: 5s
+    relabel_configs:
+      - target_label: service
+        replacement: generation
+
+  - job_name: ingestion
+    static_configs:
+      - targets: ["ingestion:8004"]
+        labels:
+          service: ingestion
+
+  - job_name: qdrant
+    static_configs:
+      - targets: ["qdrant-node-1:6333"]
+        labels:
+          service: qdrant
+          node: qdrant-node-1
+      - targets: ["qdrant-node-2:6333"]
+        labels:
+          service: qdrant
+          node: qdrant-node-2
+
+  - job_name: cadvisor
+    scrape_interval: 10s
+    static_configs:
+      - targets: ["cadvisor:8080"]
+
+  # Same metric names as cAdvisor; used where cAdvisor cannot read containers.
+  - job_name: docker-stats
+    scrape_interval: 10s
+    static_configs:
+      - targets: ["docker-stats-exporter:9417"]
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

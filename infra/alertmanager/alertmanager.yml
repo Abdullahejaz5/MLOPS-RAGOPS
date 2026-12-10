@@ -1,0 +1,14 @@
+global:
+  resolve_timeout: 1m
+
+route:
+  receiver: ragops-default
+  group_by: ["alertname", "job"]
+  group_wait: 10s
+  group_interval: 30s
+  repeat_interval: 1h
+
+receivers:
+  # Alerts are visible in the Alertmanager UI (:9093) and the Grafana dashboard.
+  # Add email_configs / slack_configs / webhook_configs here for real notifications.
+  - name: ragops-default
